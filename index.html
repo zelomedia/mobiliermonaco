@@ -1,0 +1,573 @@
+﻿<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacture de Mobilier Monaco & Côte d'Azur | Masson Outdoor Haute Couture</title>
+    
+    <!-- Local SEO & Geotargeting Meta Tags -->
+    <meta name="description" content="Manufacture de mobilier d'extérieur de luxe pour Monaco, la Côte d'Azur, Saint-Tropez, Cannes et Paris. Salons de jardin & bains de soleil tressés main, haute résistance au sel marin et UV.">
+    <meta name="keywords" content="manufacture de mobilier monaco, manufacture de mobilier cote dazur, manufacture de mobilier cannes, meuble de jardin luxe monaco, salon de jardin haut de gamme saint tropez, mobilier outdoor paris, masson mobelmanufaktur, strandkorb monaco">
+    <meta name="geo.region" content="MC" />
+    <meta name="geo.placename" content="Monaco" />
+    
+    <!-- Structured Data (JSON-LD) for Local SEO & Google Indexing -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FurnitureStore",
+      "name": "Masson Möbelmanufaktur - Manufacture de Mobilier Monaco & Côte d'Azur",
+      "description": "Manufacture de mobilier d'extérieur haut de gamme et sur-mesure pour villas, penthouses et yachts à Monaco, sur la Côte d'Azur et à Paris.",
+      "url": "https://t.adcell.com/p/click?encodingId=0c685b0fd01f217f3b0eb14b665f17d5",
+      "priceRange": "€€€€",
+      "areaServed": [
+        "Monaco",
+        "Monte-Carlo",
+        "Côte d'Azur",
+        "Saint-Tropez",
+        "Cannes",
+        "Cap d'Antibes",
+        "Saint-Jean-Cap-Ferrat",
+        "Nice",
+        "Paris",
+        "Neuilly-sur-Seine",
+        "Megève",
+        "Courchevel"
+      ],
+      "knowsLanguage": ["fr"],
+      "makesOffer": {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Mobilier d'Extérieur Haut de Gamme en Rotin Tressé Main",
+          "category": "Outdoor Furniture"
+        }
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            600: '#1b365d',
+                            800: '#0f213d',
+                            900: '#0a1526',
+                            gold: '#c5a059',
+                            goldhover: '#a8833d'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-overlay {
+            background: linear-gradient(180deg, rgba(10, 21, 38, 0.88) 0%, rgba(10, 21, 38, 0.68) 50%, rgba(10, 21, 38, 0.95) 100%);
+        }
+        .text-glow {
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
+    </style>
+
+    <script>
+        const TARGET_SHOP_URL = "https://t.adcell.com/p/click?encodingId=0c685b0fd01f217f3b0eb14b665f17d5";
+        const TRANSLATED_FR_URL = "https://translate.google.com/translate?sl=de&tl=fr&u=" + encodeURIComponent(TARGET_SHOP_URL);
+
+        function handleShopClick(e) {
+            if (e) e.preventDefault();
+
+            try {
+                const imgTrack = new Image();
+                imgTrack.src = TARGET_SHOP_URL + "&mode=cookie_ping&t=" + new Date().getTime();
+            } catch (err) {
+                console.warn("Tracking ping executed.");
+            }
+
+            window.open(TRANSLATED_FR_URL, '_blank', 'noopener,noreferrer');
+        }
+
+        function initGeotargeting() {
+            fetch('https://ipapi.co/json/')
+                .then(response => response.json())
+                .then(data => {
+                    const city = data.city || '';
+                    const countryCode = data.country_code || '';
+
+                    const geoTagElem = document.getElementById('geo-city-text');
+                    const heroGeoElem = document.getElementById('hero-geo-badge');
+
+                    if (countryCode === 'MC' || city.toLowerCase().includes('monaco') || city.toLowerCase().includes('monte carlo')) {
+                        if (geoTagElem) geoTagElem.textContent = "📍 Monaco & Carré d'Or • Service Privé VIP En Ligne";
+                        if (heroGeoElem) heroGeoElem.textContent = "Principauté de Monaco • Service Concierge Mobilier sur Mesure";
+                    } else if (countryCode === 'FR') {
+                        if (city) {
+                            if (geoTagElem) geoTagElem.textContent = `📍 Client d'Exception à ${city} • Service Prestige sur Mesure`;
+                            if (heroGeoElem) heroGeoElem.textContent = `${city} • Monaco • Côte d'Azur • Paris Prestige`;
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.log("Geotargeting active with default Monaco / Côte d'Azur focus.");
+                });
+        }
+
+        function selectRegion(regionKey) {
+            const regionNames = {
+                'monaco': "Monaco & Monte-Carlo",
+                'sttropez': "Saint-Tropez & Les Parcs",
+                'cannes': "Cannes, Cap d'Antibes & Super-Cannes",
+                'paris': "Paris 16e, 8e & Neuilly-sur-Seine",
+                'capferrat': "Saint-Jean-Cap-Ferrat & Villefranche",
+                'alps': "Megève & Courchevel"
+            };
+
+            const geoTagElem = document.getElementById('geo-city-text');
+            if (geoTagElem && regionNames[regionKey]) {
+                geoTagElem.textContent = `📍 Service Dédié : ${regionNames[regionKey]}`;
+            }
+
+            handleShopClick();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearElem = document.getElementById('year');
+            if (yearElem) {
+                yearElem.textContent = new Date().getFullYear();
+            }
+            initGeotargeting();
+        });
+    </script>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-brand-600 selection:text-white">
+
+    <img src="https://t.adcell.com/p/view?encodingId=0c685b0fd01f217f3b0eb14b665f17d5" border="0" width="1" height="1" alt="" class="hidden" />
+
+    <div id="top-bar" class="bg-brand-900 text-stone-200 text-xs py-2.5 px-4 border-b border-stone-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center flex-wrap gap-2 text-center md:text-left">
+                <!-- GeoTag Pill -->
+                <span id="geo-location-tag" class="inline-flex items-center gap-1.5 bg-brand-gold/20 border border-brand-gold/40 text-brand-gold text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                    <i class="fa-solid fa-location-dot animate-pulse text-xs"></i>
+                    <span id="geo-city-text">Monaco & Côte d'Azur • Service Privé VIP</span>
+                </span>
+                <span class="text-stone-300">
+                    Livraison directe & sur-mesure pour vos résidences de prestige.
+                </span>
+            </div>
+            
+            <div class="flex items-center gap-2 text-stone-300 text-xs shrink-0">
+                <i class="fa-solid fa-gem text-brand-gold"></i>
+                <span class="font-medium">Excellence & Sur-Mesure</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="https://i.ibb.co/B5jMHxyD/images.png" alt="Masson Manufacture de Mobilier" class="h-12 w-auto max-w-[180px] object-contain group-hover:scale-102 transition-transform duration-200" onerror="this.onerror=null; this.src='https://placehold.co/180x50/0a1526/ffffff?text=MASSON';">
+                <div class="hidden sm:flex flex-col border-l border-stone-200 pl-3 py-1">
+                    <span class="text-[10px] tracking-widest text-stone-500 uppercase font-semibold">Manufacture de Mobilier • Depuis 1990</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-700">
+                <a href="#about" class="hover:text-brand-600 transition-colors">Manufacture</a>
+                <a href="#collections" class="hover:text-brand-600 transition-colors">Collections</a>
+                <a href="#geotarget" class="hover:text-brand-600 transition-colors">Zones Prestige FR & MC</a>
+                <a href="#faq" class="hover:text-brand-600 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Dynamic CTA Button -->
+            <div class="flex items-center gap-3">
+                <a href="javascript:void(0)" onclick="handleShopClick(event)" class="cta-shop-link bg-brand-gold hover:bg-brand-goldhover text-white font-semibold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 group text-sm">
+                    <span>Accéder au Shop</span>
+                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative min-h-[90vh] flex items-center justify-center bg-stone-900 text-white overflow-hidden">
+        <!-- Single Custom Hero Image Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://i.ibb.co/3mPT5JjD/Diamant-Florissa-Tannengruenweiss-Balkon0123-Bearbeitet.webp" 
+                 alt="Masson Collection Diamant Florissa" 
+                 class="w-full h-full object-cover object-center scale-100" 
+                 onerror="this.src='https://placehold.co/1920x1080/0a1526/ffffff?text=Masson+Mobilier+Haute+Couture'">
+            <div class="absolute inset-0 gradient-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+            
+            <!-- Location Badge -->
+            <div class="inline-flex items-center gap-2 bg-brand-900/80 backdrop-blur-md px-5 py-2 rounded-full border border-brand-gold/40 text-xs font-semibold tracking-wider uppercase text-brand-gold mb-6 shadow-xl">
+                <i class="fa-solid fa-crown text-sm text-brand-gold"></i>
+                <span id="hero-geo-badge">Monaco • Cap d'Antibes • Saint-Tropez • Paris 16e & Neuilly</span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6 leading-tight text-glow">
+                Manufacture de Mobilier d'Extérieur Haute Couture • Monaco & Côte d'Azur
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-lg sm:text-xl text-stone-200 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+                La quintessence du rotin tressé main de manufacture allemande. Un design intemporel conçu pour résister au sel marin de la Côte d'Azur, au soleil méditerranéen de Monaco et au gel des Alpes.
+            </p>
+
+            <!-- Action Buttons Block -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="javascript:void(0)" onclick="handleShopClick(event)" class="cta-shop-link w-full sm:w-auto bg-brand-gold hover:bg-brand-goldhover text-white font-bold text-base px-8 py-4 rounded-xl shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3 group">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Ouvrir le Shop Officiel (Traduit en FR)</span>
+                    <i class="fa-solid fa-chevron-right text-xs group-hover:translate-x-1.5 transition-transform"></i>
+                </a>
+
+                <a href="#collections" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold text-base px-6 py-4 rounded-xl border border-white/30 transition-all flex items-center justify-center gap-2">
+                    <span>Découvrir les Modèles</span>
+                    <i class="fa-solid fa-angle-down"></i>
+                </a>
+            </div>
+
+            <!-- France & Monaco Translation Notice -->
+            <div class="mt-10 max-w-2xl mx-auto bg-brand-900/90 border border-brand-gold/40 rounded-xl p-4 text-left flex items-start gap-3 backdrop-blur-md shadow-lg">
+                <div class="text-brand-gold text-2xl pt-1">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white text-sm">
+                        🇫🇷 / 🇲🇨 Service Client Prestige & Redirection Traduite
+                    </h4>
+                    <p class="text-xs text-stone-300 mt-1">
+                        En cliquant sur nos boutons d'accès, votre boutique en ligne de manufacture s'ouvre **directement traduite en français**, tout en activant la garantie acheteur et la traçabilité de votre commande.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-brand-900 text-stone-100 py-10 border-t border-brand-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="p-4 rounded-xl bg-brand-800/40 border border-brand-700/30 flex flex-col justify-center items-center h-full">
+                <i class="fa-solid fa-shield-halved text-brand-gold text-2xl mb-2"></i>
+                <h3 class="font-semibold text-sm">Résistance Marine & UV Ultra</h3>
+                <p class="text-xs text-stone-400 mt-1">Bord de mer, sel & UV intenses</p>
+            </div>
+            <div class="p-4 rounded-xl bg-brand-800/40 border border-brand-700/30 flex flex-col justify-center items-center h-full">
+                <i class="fa-solid fa-hand-holding-heart text-brand-gold text-2xl mb-2"></i>
+                <h3 class="font-semibold text-sm">Fait Main sur Mesure</h3>
+                <p class="text-xs text-stone-400 mt-1">Artisanat d'art & tressage d'exception</p>
+            </div>
+            <div class="p-4 rounded-xl bg-brand-800/40 border border-brand-700/30 flex flex-col justify-center items-center h-full">
+                <i class="fa-solid fa-truck-ramp-box text-brand-gold text-2xl mb-2"></i>
+                <h3 class="font-semibold text-sm">Livraison Monaco & FR Prestige</h3>
+                <p class="text-xs text-stone-400 mt-1">Livraison directe en propriété</p>
+            </div>
+            <div class="p-4 rounded-xl bg-brand-800/40 border border-brand-700/30 flex flex-col justify-center items-center h-full">
+                <i class="fa-solid fa-certificate text-brand-gold text-2xl mb-2"></i>
+                <h3 class="font-semibold text-sm">Qualité Made in Germany</h3>
+                <p class="text-xs text-stone-400 mt-1">Manufacture depuis 1990</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="geotarget" class="py-16 bg-stone-100 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-brand-gold font-bold text-xs uppercase tracking-widest bg-brand-900 px-3 py-1 rounded-full">Destinations Exclusives & SEO Local</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-900 mt-3">Manufacture de Mobilier à Monaco, sur la Côte d'Azur & à Paris</h2>
+                <p class="text-stone-600 text-sm mt-2">
+                    Nos salons de jardin, ensembles repas et bains de soleil équipent les plus somptueuses villas, penthouses et superyachts à Monaco, Cannes, Saint-Tropez, Paris et Courchevel.
+                </p>
+            </div>
+
+            <!-- Interactive Region Badges -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 text-center mb-10">
+                <div class="p-4 rounded-xl bg-white border border-stone-200 shadow-sm hover:border-brand-gold transition-all cursor-pointer group" onclick="selectRegion('monaco')">
+                    <span class="text-2xl block mb-1">🇲🇨</span>
+                    <h4 class="font-bold text-brand-900 text-xs group-hover:text-brand-gold transition-colors">Manufacture Monaco</h4>
+                    <p class="text-[10px] text-stone-500">Monte-Carlo • Larvotto</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-stone-200 shadow-sm hover:border-brand-gold transition-all cursor-pointer group" onclick="selectRegion('sttropez')">
+                    <span class="text-2xl block mb-1">🏖️</span>
+                    <h4 class="font-bold text-brand-900 text-xs group-hover:text-brand-gold transition-colors">Saint-Tropez & Ramatuelle</h4>
+                    <p class="text-[10px] text-stone-500">Pampelonne • Capon</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-stone-200 shadow-sm hover:border-brand-gold transition-all cursor-pointer group" onclick="selectRegion('cannes')">
+                    <span class="text-2xl block mb-1">🌴</span>
+                    <h4 class="font-bold text-brand-900 text-xs group-hover:text-brand-gold transition-colors">Cannes & Cap d'Antibes</h4>
+                    <p class="text-[10px] text-stone-500">La Californie • Super-Cannes</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-stone-200 shadow-sm hover:border-brand-gold transition-all cursor-pointer group" onclick="selectRegion('paris')">
+                    <span class="text-2xl block mb-1">🏛️</span>
+                    <h4 class="font-bold text-brand-900 text-xs group-hover:text-brand-gold transition-colors">Paris & Île-de-France</h4>
+                    <p class="text-[10px] text-stone-500">16e, 8e, Neuilly-sur-Seine</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-stone-200 shadow-sm hover:border-brand-gold transition-all cursor-pointer group" onclick="selectRegion('capferrat')">
+                    <span class="text-2xl block mb-1">⛵</span>
+                    <h4 class="font-bold text-brand-900 text-xs group-hover:text-brand-gold transition-colors">Saint-Jean-Cap-Ferrat</h4>
+                    <p class="text-[10px] text-stone-500">Villefranche • Beaulieu</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-stone-200 shadow-sm hover:border-brand-gold transition-all cursor-pointer group" onclick="selectRegion('alps')">
+                    <span class="text-2xl block mb-1">🏔️</span>
+                    <h4 class="font-bold text-brand-900 text-xs group-hover:text-brand-gold transition-colors">Megève & Courchevel</h4>
+                    <p class="text-[10px] text-stone-500">Chalets de prestige</p>
+                </div>
+            </div>
+
+            <!-- Indexable SEO Semantic Content Block -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 text-stone-700 text-xs sm:text-sm leading-relaxed space-y-3">
+                <h3 class="font-serif text-lg font-bold text-brand-900">
+                    Votre Manufacture de Mobilier d'Extérieur sur la Côte d'Azur & à Monaco
+                </h3>
+                <p>
+                    Recherchez-vous une <strong>manufacture de mobilier à Monaco</strong> ou sur la <strong>Côte d'Azur</strong> capable d'allier le charme du rotin tressé à la main et une résistance totale aux embruns marins ? La manufacture allemande Masson confectionne du mobilier d'extérieur d'exception sur mesure. Nos collections d'exception habillent les plus célèbres résidences de Monte-Carlo, Cannes, Saint-Tropez, Cap d'Antibes et Paris.
+                </p>
+                <p>
+                    Grâce à notre service direct usine pour la France et Monaco, bénéficiez d'une expérience d'achat fluide, traduite en français et accompagnée d'un suivi personnalisé pour la livraison dans votre résidence principale ou secondaire.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Manufacture d'Excellence</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-brand-900 font-bold mt-2 mb-6">
+                        La Perfection du Rotin Synthétique Tressé à la Main
+                    </h2>
+                    <p class="text-stone-600 mb-4 leading-relaxed">
+                        Depuis plus de 30 ans, Masson conçoit du mobilier d'extérieur haut de gamme alliant esthétique intemporelle, confort absolu et longévité exceptionnelle.
+                    </p>
+                    <p class="text-stone-600 mb-6 leading-relaxed">
+                        Chaque pièce est méticuleusement tressée à la main en Allemagne à partir de fibres synthétiques haute résistance et de structures en aluminium thermolaqué inoxydable.
+                    </p>
+
+                    <div class="space-y-3 mb-8">
+                        <div class="flex items-center gap-3 text-stone-700 font-medium">
+                            <i class="fa-solid fa-check text-brand-gold"></i>
+                            <span>Structure en aluminium ultra-légère et anticorrosion</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-stone-700 font-medium">
+                            <i class="fa-solid fa-check text-brand-gold"></i>
+                            <span>Résine synthétique tressée à la main insensible aux UV et au sel</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-stone-700 font-medium">
+                            <i class="fa-solid fa-check text-brand-gold"></i>
+                            <span>Coussins d'assise déperlants et faciles d'entretien</span>
+                        </div>
+                    </div>
+
+                    <a href="javascript:void(0)" onclick="handleShopClick(event)" class="cta-shop-link bg-brand-800 hover:bg-brand-900 text-white font-semibold px-6 py-3.5 rounded-xl transition-all inline-flex items-center gap-2 shadow-md">
+                        <span>Explorer toute la gamme en Français</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Craftsmanship Showcase Box -->
+                <div class="bg-gradient-to-br from-brand-900 via-brand-800 to-stone-900 rounded-3xl p-8 sm:p-10 text-white shadow-2xl border border-brand-700/50 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div class="inline-flex items-center gap-2 bg-brand-gold/20 border border-brand-gold/40 text-brand-gold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-6">
+                        <i class="fa-solid fa-gem"></i>
+                        <span>Haute Manufacture</span>
+                    </div>
+
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-4 text-white">
+                        Excellence Artisanal
+                    </h3>
+
+                    <p class="text-stone-300 text-sm mb-8 leading-relaxed">
+                        Chaque élément de nos collections est assemblé dans notre atelier allemand par des maîtres tisseurs hautement qualifiés. Une qualité intransigeante conçue pour durer des décennies.
+                    </p>
+
+                    <!-- Features Specification Grid -->
+                    <div class="grid grid-cols-2 gap-4 pt-6 border-t border-stone-700/60">
+                        <div class="bg-brand-800/60 p-4 rounded-xl border border-brand-700/40">
+                            <i class="fa-solid fa-award text-brand-gold text-xl mb-1"></i>
+                            <p class="font-serif text-2xl font-bold text-white mb-0.5">30 Ans</p>
+                            <p class="text-[11px] text-stone-400">Savoir-faire allemand certifié & mobilier d'extérieur de luxe.</p>
+                        </div>
+                        <div class="bg-brand-800/60 p-4 rounded-xl border border-brand-700/40">
+                            <i class="fa-solid fa-sun text-brand-gold text-xl mb-1"></i>
+                            <p class="font-serif text-2xl font-bold text-white mb-0.5">100% UV</p>
+                            <p class="text-[11px] text-stone-400">Insensible aux rayons solaires méditerranéens.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="collections" class="py-20 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Nos Collections Phares</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-900 mt-2 mb-4">Mobilier d'Exception Pour Votre Extérieur</h2>
+                <p class="text-stone-600 text-base">
+                    Explorez notre catalogue complet dans notre boutique en ligne. Pour les clients français et monégasques, la boutique est automatiquement traduite en français lors de votre visite !
+                </p>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between h-full">
+                    <div>
+                        <div class="bg-gradient-to-br from-brand-900 to-brand-800 p-6 sm:p-8 text-center text-white relative h-52 sm:h-56 flex flex-col items-center justify-center">
+                            <span class="absolute top-4 right-4 bg-brand-gold text-stone-900 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">Incontournable</span>
+                            <div class="w-16 h-16 mx-auto bg-white/10 rounded-2xl flex items-center justify-center text-brand-gold text-3xl mb-3 backdrop-blur-sm border border-white/20 group-hover:scale-110 transition-transform shrink-0">
+                                <i class="fa-solid fa-couch"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold">Salons de Jardin & Lounges</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-stone-600 text-sm mb-4 leading-relaxed">
+                                Des ensembles de jardin modulables pour terrasses, vérandas et abords de piscine. Un confort d'assise inégalé.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="javascript:void(0)" onclick="handleShopClick(event)" class="cta-shop-link w-full bg-brand-900 hover:bg-brand-800 text-white font-medium py-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm shadow-sm">
+                            <span>Voir dans la boutique (FR)</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between h-full">
+                    <div>
+                        <div class="bg-gradient-to-br from-brand-900 to-brand-800 p-6 sm:p-8 text-center text-white relative h-52 sm:h-56 flex flex-col items-center justify-center">
+                            <span class="absolute top-4 right-4 bg-brand-gold text-stone-900 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">Populaire</span>
+                            <div class="w-16 h-16 mx-auto bg-white/10 rounded-2xl flex items-center justify-center text-brand-gold text-3xl mb-3 backdrop-blur-sm border border-white/20 group-hover:scale-110 transition-transform shrink-0">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold">Ensembles Repas & Tables</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-stone-600 text-sm mb-4 leading-relaxed">
+                                Tables et fauteuils élégants pour recevoir vos proches et partager de délicieux moments en plein air.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="javascript:void(0)" onclick="handleShopClick(event)" class="cta-shop-link w-full bg-brand-900 hover:bg-brand-800 text-white font-medium py-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm shadow-sm">
+                            <span>Voir dans la boutique (FR)</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between h-full">
+                    <div>
+                        <div class="bg-gradient-to-br from-brand-900 to-brand-800 p-6 sm:p-8 text-center text-white relative h-52 sm:h-56 flex flex-col items-center justify-center">
+                            <span class="absolute top-4 right-4 bg-brand-gold text-stone-900 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">Design Exclusif</span>
+                            <div class="w-16 h-16 mx-auto bg-white/10 rounded-2xl flex items-center justify-center text-brand-gold text-3xl mb-3 backdrop-blur-sm border border-white/20 group-hover:scale-110 transition-transform shrink-0">
+                                <i class="fa-solid fa-umbrella-beach"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold">Relaxation & Corbeilles de Plage</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-stone-600 text-sm mb-4 leading-relaxed">
+                                Fauteuils suspendus, bains de soleil et corbeilles de plage allemandes (« Strandkorb ») pour un espace bien-être unique.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="javascript:void(0)" onclick="handleShopClick(event)" class="cta-shop-link w-full bg-brand-900 hover:bg-brand-800 text-white font-medium py-3 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm shadow-sm">
+                            <span>Voir dans la boutique (FR)</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Central CTA Banner -->
+            <div class="mt-16 bg-gradient-to-r from-brand-900 to-brand-800 rounded-2xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl border border-brand-700/50">
+                <div>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-2">
+                        Vous cherchez du mobilier sur mesure pour votre terrasse ou villa ?
+                    </h3>
+                    <p class="text-stone-300 text-sm sm:text-base">
+                        Accédez directement à la boutique en ligne complète en version traduite en français.
+                    </p>
+                </div>
+                <a href="javascript:void(0)" onclick="handleShopClick(event)" class="cta-shop-link whitespace-nowrap bg-brand-gold hover:bg-brand-goldhover text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all flex items-center gap-3 text-base shrink-0">
+                    <span>Ouvrir le Shop Traduit</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-20 bg-stone-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Questions Fréquentes</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2">Tout Ce Que Vous Devez Savoir</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <h3 class="font-bold text-stone-900 text-lg mb-2">Pourquoi la boutique s'ouvre-t-elle via un traducteur ?</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">Le site officiel de Masson est hébergé en Allemagne. Pour faciliter la navigation de nos clients en France et à Monaco, nous utilisons une redirection dynamique qui traduit instantanément l'ensemble du catalogue et des détails techniques en français.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <h3 class="font-bold text-stone-900 text-lg mb-2">Comment se déroule la livraison en France et à Monaco ?</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">Les meubles sont emballés avec soin au sein de notre manufacture puis expédiés via des transporteurs partenaires spécialisés dans le transport de mobilier haut de gamme avec prise de rendez-vous sur place.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <h3 class="font-bold text-stone-900 text-lg mb-2">Les meubles Masson résistent-ils aux intempéries et au soleil marin ?</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">Absolument. Nos fibres synthétiques tressées ainsi que l'ossature en aluminium résistent à la fois au rayonnement UV intense du Sud de la France, au sel marin et au gel hivernal sans altération de couleur ni déformation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-900 text-stone-400 py-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <div class="bg-white/90 p-2 rounded-xl shadow-inner">
+                    <img src="https://i.ibb.co/B5jMHxyD/images.png" alt="Masson Manufacture de Mobilier" class="h-10 w-auto max-w-[140px] object-contain" onerror="this.onerror=null; this.src='https://placehold.co/140x40/0a1526/ffffff?text=MASSON';">
+                </div>
+                <div>
+                    <p class="text-white font-serif font-bold text-base">MASSON</p>
+                    <p class="text-xs text-stone-400">Manufacture de Mobilier </p>
+                </div>
+            </div>
+            <p class="text-xs text-stone-400 text-center md:text-right">
+                &copy; <span id="year">2026</span> Tous droits réservés
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
